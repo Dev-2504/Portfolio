@@ -1,0 +1,10 @@
+@import url(https://db.onlinewebfonts.com/c/8c973d5643bfbb30c6f1f41adda34bff?family=Jost);
+
+* {
+    font-family: "Jost";
+    cursor: none;
+}
+
+::-webkit-scrollbar {
+    display: none;
+}

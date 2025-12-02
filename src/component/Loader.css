@@ -1,0 +1,76 @@
+/* Orbiting Dots Loader */
+
+.preloader {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(1200px 800px at 50% 50%, rgba(52,82,255,0.06), transparent 55%), #0b0b0b;
+  z-index: 1000;
+  transition: opacity 500ms ease, visibility 500ms ease;
+}
+
+.preloader--hide {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.loader-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.ringloader { gap: 10px; }
+.orbitwrap { gap: 12px; }
+
+/* Orbit system */
+.orbit {
+  width: 96px;
+  height: 96px;
+  position: relative;
+}
+
+.track {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  border: 1px dashed rgba(91,116,255,0.18);
+  filter: drop-shadow(0 0 10px rgba(91,116,255,0.12));
+}
+.t1 { animation: spin 2.2s linear infinite; }
+.t2 { inset: 10px; animation: spin 1.8s linear infinite reverse; }
+.t3 { inset: 20px; animation: spin 1.4s linear infinite; }
+
+.dot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: #3452FF;
+  box-shadow: 0 0 10px rgba(52,82,255,0.9), 0 0 20px rgba(52,82,255,0.45);
+  transform-origin: -36px 0;
+}
+.t2 .dot { transform-origin: -28px 0; width: 7px; height: 7px; opacity: 0.95; }
+.t3 .dot { transform-origin: -20px 0; width: 6px; height: 6px; opacity: 0.9; }
+
+.d1 { animation: orbit 1.2s ease-in-out infinite; }
+.d2 { animation: orbit 1.0s ease-in-out infinite; }
+.d3 { animation: orbit 0.85s ease-in-out infinite; }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes orbit {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(180deg); }
+}
+
+.loader-caption {
+  color: #c7c9d1;
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
